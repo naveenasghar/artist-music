@@ -1,108 +1,266 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Bollywood / Hollywood Neon Artist — Portfolio</title>
-<style>
-  :root{
-    --bg1:#070114; --bg2:#17062b;
-    --neon1:#6de0ff; --neon2:#ff6be0; --accent:#5ff;
-    --glass: rgba(255,255,255,0.04);
-    --muted: rgba(255,255,255,0.12);
-    --card-glow: 0 10px 40px rgba(120, 43, 255, 0.12);
-    --radius:14px; --max-width:1200px;
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#fff; -webkit-font-smoothing:antialiased}
-  a{color:inherit; text-decoration:none}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bollywood / Hollywood Neon Artist — Portfolio (3D)</title>
+  <style>
+    :root{
+      --bg1:#070114; --bg2:#17062b;
+      --neon1:#6de0ff; --neon2:#ff6be0; --accent:#5ff;
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.12);
+      --card-glow: 0 18px 60px rgba(120, 43, 255, 0.16);
+      --radius:14px; --max-width:1200px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#fff; -webkit-font-smoothing:antialiased}
+    a{color:inherit; text-decoration:none}
 
-  .wrap{max-width:var(--max-width); margin:30px auto; padding:0 20px; position:relative}
-  header{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px}
-  .logo{display:flex; gap:10px; align-items:center}
-  .mark{width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; color:#07101a; font-weight:900}
-  nav{display:flex; gap:10px; align-items:center}
-  nav a, nav button{padding:8px 12px; border-radius:10px; font-size:14px; color:rgba(255,255,255,0.9); background:transparent; border:0; cursor:pointer}
-  nav a:hover, nav button:hover{transform:translateY(-3px); transition:all .18s ease}
+    /* layout */
+    .wrap{max-width:var(--max-width); margin:28px auto; padding:0 20px; position:relative}
+    header{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px}
+    .logo{display:flex; gap:10px; align-items:center}
+    .mark{width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; color:#07101a; font-weight:900; box-shadow:0 8px 30px rgba(109,107,255,0.12);}
 
-  /* Categories dropdown */
-  .nav-item{position:relative}
-  .dropdown{
-    position:absolute; top:42px; left:0; min-width:170px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-    border-radius:10px; padding:8px; box-shadow:0 8px 30px rgba(0,0,0,0.6); opacity:0; transform:translateY(-6px) scale(.98);
-    pointer-events:none; transition:all .18s ease; z-index:60;
-  }
-  .nav-item:hover .dropdown{opacity:1; transform:translateY(0) scale(1); pointer-events:auto}
-  .dropdown a{display:block; padding:10px 12px; border-radius:8px; font-weight:700; color:#fff}
-  .dropdown a:hover{background:rgba(255,255,255,0.02)}
+    /* NAV */
+    nav{display:flex; gap:10px; align-items:center}
+    nav a, nav button{padding:8px 12px; border-radius:10px; font-size:14px; color:rgba(255,255,255,0.95); background:transparent; border:0; cursor:pointer}
+    nav a:hover, nav button:hover{transform:translateY(-3px); transition:all .18s ease}
 
-  .signup{background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#07101a; font-weight:900; padding:10px 14px; border-radius:12px; box-shadow:0 12px 40px rgba(109,224,255,0.08)}
+    /* responsive navbar */
+    .nav-links{display:flex; gap:8px; align-items:center}
+    .hamburger{display:none; background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px; border-radius:10px}
 
-  /* Hero */
-  .hero{position:relative; border-radius:20px; overflow:hidden; background:linear-gradient(180deg, rgba(10,3,20,0.65), rgba(15,6,30,0.7)); min-height:520px; display:flex; gap:28px; padding:44px}
-  #particle-canvas{position:absolute; inset:0; z-index:0; pointer-events:none}
-  .hero::after{content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(700px 260px at 18% 42%, rgba(95,150,255,0.06), transparent 12%), radial-gradient(500px 200px at 82% 20%, rgba(255,107,224,0.04), transparent 10%); mix-blend-mode:screen}
+    /* dropdown */
+    .nav-item{position:relative}
+    .dropdown{position:absolute; top:46px; left:0; min-width:190px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:12px; padding:8px; box-shadow:0 12px 40px rgba(0,0,0,0.6); opacity:0; transform-origin:top center; transform:translateY(-8px) scale(.96); pointer-events:none; transition:all .22s cubic-bezier(.2,.9,.3,1); z-index:60;}
+    .nav-item.open .dropdown{opacity:1; transform:translateY(4px) scale(1); pointer-events:auto}
+    .dropdown a{display:block; padding:10px 12px; border-radius:8px; font-weight:700; color:#fff}
+    .dropdown a:hover{background:rgba(255,255,255,0.02)}
 
-  .hero-left{z-index:1; flex:1; max-width:60%}
-  .eyebrow{display:inline-block; background:linear-gradient(90deg,var(--neon1),var(--neon2)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; margin-bottom:8px}
-  .title{font-size:56px; font-weight:900; margin:6px 0; letter-spacing:-1px; text-shadow:0 8px 30px rgba(85,42,255,0.15)}
-  .subtitle{max-width:640px; color:rgba(255,255,255,0.85); margin-bottom:18px}
+    .signup{background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#07101a; font-weight:900; padding:10px 14px; border-radius:12px; box-shadow:0 16px 60px rgba(109,224,255,0.08)}
 
-  .cta-row{display:flex; gap:12px}
-  .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; font-weight:800; cursor:pointer; background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#07101a; box-shadow:0 12px 40px rgba(109,224,255,0.08)}
-  .btn.ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.04)}
+    /* HERO — 3D scene */
+    .hero{position:relative; border-radius:20px; overflow:visible; background:linear-gradient(180deg, rgba(10,3,20,0.65), rgba(15,6,30,0.7)); min-height:520px; display:flex; gap:28px; padding:44px; perspective:1200px}
+    #particle-canvas{position:absolute; inset:0; z-index:0; pointer-events:none}
+    .hero::after{content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(700px 260px at 18% 42%, rgba(95,150,255,0.06), transparent 12%), radial-gradient(500px 200px at 82% 20%, rgba(255,107,224,0.04), transparent 10%); mix-blend-mode:screen}
 
-  .featured{margin-top:18px; display:flex; gap:12px; align-items:center}
-  .feat-card{width:124px; height:64px; border-radius:10px; padding:8px; display:flex; gap:10px; align-items:center; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.012)); box-shadow:var(--card-glow)}
+    .hero-left{z-index:1; flex:1; max-width:60%; transform-style:preserve-3d}
+    .eyebrow{display:inline-block; background:linear-gradient(90deg,var(--neon1),var(--neon2)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; margin-bottom:8px}
+    .title{font-size:56px; font-weight:900; margin:6px 0; letter-spacing:-1px; text-shadow:0 12px 40px rgba(85,42,255,0.12); transform-style:preserve-3d}
+    .subtitle{max-width:640px; color:rgba(255,255,255,0.85); margin-bottom:18px}
 
-  /* Hero right (actor) */
-  .hero-right{z-index:1; flex:0 0 460px; display:flex; align-items:center; justify-content:center}
-  .actor-wrap{width:380px; height:380px; border-radius:20px; position:relative; overflow:visible; display:grid; place-items:center}
-  .actor-card{width:100%; height:100%; border-radius:20px; position:relative; overflow:visible; box-shadow:0 30px 80px rgba(15,6,40,0.7); transform:translateY(0); transition:transform .6s cubic-bezier(.2,.9,.3,1)}
-  .actor-card:hover{transform:translateY(-14px)}
-  .actor-bg{width:100%; height:100%; border-radius:20px; background:linear-gradient(135deg, rgba(77,0,135,0.92), rgba(8,28,86,0.92)); display:grid; place-items:center; position:relative; overflow:hidden}
-  .actor-glow{position:absolute; inset:-30%; filter:blur(80px); opacity:.22; mix-blend-mode:screen; background:radial-gradient(circle at 25% 20%, rgba(109,224,255,0.18), transparent 8%), radial-gradient(circle at 80% 80%, rgba(255,107,224,0.12), transparent 8%)}
+    .cta-row{display:flex; gap:12px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; font-weight:800; cursor:pointer; background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#07101a; box-shadow:0 18px 60px rgba(109,224,255,0.08); transform-origin:center}
+    .btn.ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.04)}
 
-  /* Actor SVG placeholder */
-  .actor-portrait{width:86%; height:86%; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; padding:14px; position:relative}
-  .actor-meta{position:absolute; left:18px; bottom:18px; right:18px; display:flex; justify-content:space-between; align-items:center; color:#fff}
+    /* shimmer border effect */
+    .btn, .signup{position:relative; overflow:hidden}
+    .btn::after, .signup::after{content:""; position:absolute; inset:-2px; border-radius:inherit; padding:2px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06)); mix-blend-mode:screen; opacity:0; transform:scale(0.96); transition:all .32s}
+    .btn:hover::after, .signup:hover::after{opacity:1; transform:scale(1)}
 
-  /* Sections */
-  .section{margin-top:30px; z-index:1}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:14px}
-  .card{border-radius:14px; padding:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:0 10px 40px rgba(8,3,30,0.65); transition:transform .28s, box-shadow .28s; position:relative; overflow:hidden}
-  .card:hover{transform:translateY(-10px); box-shadow:0 30px 80px rgba(85,43,255,0.12)}
+    /* featured */
+    .featured{margin-top:18px; display:flex; gap:12px; align-items:center}
+    .feat-card{width:136px; height:72px; border-radius:12px; padding:8px; display:flex; gap:10px; align-items:center; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.012)); box-shadow:var(--card-glow); transform:translateZ(10px)}
 
-  .thumb{height:160px; border-radius:10px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; font-weight:900}
+    /* HERO right (3D actor) */
+    .hero-right{z-index:1; flex:0 0 460px; display:flex; align-items:center; justify-content:center}
+    .actor-wrap{width:380px; height:380px; border-radius:20px; position:relative; overflow:visible; display:grid; place-items:center; perspective:1400px}
+    .actor-card{width:100%; height:100%; border-radius:20px; position:relative; overflow:visible; box-shadow:0 40px 120px rgba(15,6,40,0.7); transform:translateZ(0); transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s; transform-style:preserve-3d}
+    .actor-card:hover{box-shadow:0 60px 180px rgba(85,43,255,0.2)}
+    .actor-bg{width:100%; height:100%; border-radius:20px; background:linear-gradient(135deg, rgba(77,0,135,0.92), rgba(8,28,86,0.92)); display:grid; place-items:center; position:relative; overflow:hidden; transform-style:preserve-3d}
+    .actor-glow{position:absolute; inset:-40%; filter:blur(80px); opacity:.26; mix-blend-mode:screen; background:radial-gradient(circle at 25% 20%, rgba(109,224,255,0.18), transparent 8%), radial-gradient(circle at 80% 80%, rgba(255,107,224,0.12), transparent 8%)}
+    .actor-portrait{width:86%; height:86%; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; padding:14px; position:relative; transform:translateZ(30px); backface-visibility:hidden}
 
-  .chip{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.03); font-weight:700; font-size:13px}
+    .actor-meta{position:absolute; left:18px; bottom:18px; right:18px; display:flex; justify-content:space-between; align-items:center; color:#fff; transform:translateZ(24px)}
 
-  /* About cards */
-  .about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:16px}
-  .about-card{padding:18px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); box-shadow:var(--card-glow); display:flex; gap:12px; align-items:center}
-  .about-thumb{width:88px; height:88px; border-radius:12px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; font-weight:900; flex-shrink:0; position:relative; overflow:hidden}
-  .about-thumb svg{transform:translateY(0); transition:transform .9s cubic-bezier(.2,.9,.3,1)}
-  .about-card:hover .about-thumb svg{transform:translateY(-8px) rotate(-3deg)}
-  .about-body h4{margin:0; font-size:16px}
-  .about-body p{margin:6px 0 0; color:rgba(255,255,255,0.78); font-size:14px}
+    /* card styles */
+    .section{margin-top:30px; z-index:1; opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1)}
+    .section.show{opacity:1; transform:none}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:14px}
+    .card{border-radius:14px; padding:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:0 18px 60px rgba(8,3,30,0.65); transition:transform .28s, box-shadow .28s; position:relative; overflow:hidden; transform-style:preserve-3d}
+    .card:hover{transform:translateY(-10px) translateZ(18px); box-shadow:0 40px 120px rgba(85,43,255,0.12)}
 
-  footer{margin-top:34px; text-align:center; color:rgba(255,255,255,0.38); font-size:13px; padding:22px 0}
+    .thumb{height:160px; border-radius:10px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; font-weight:900; overflow:hidden}
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
 
-  @media (max-width:980px){
-    .hero{flex-direction:column; min-height:720px; padding:28px}
-    .hero-left{max-width:100%}
-    .hero-right{flex:0 0 auto; margin-top:8px}
-    .title{font-size:40px}
-  }
+    .chip{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.03); font-weight:700; font-size:13px}
 
-  /* micro animations */
-  .floating{animation: floatY 6s ease-in-out infinite}
-  @keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    /* about */
+    .about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:16px}
+    /* upgraded neon dynamic about-card */
+    .about-card{
+      padding:22px;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+      box-shadow: 0 30px 80px rgba(109,43,255,0.14), inset 0 1px 0 rgba(255,255,255,0.02);
+      display:flex; gap:16px; align-items:center; transform-style:preserve-3d;
+      transition: transform .6s cubic-bezier(.2,.9,.3,1), box-shadow .5s, filter .45s;
+      border: 1px solid rgba(109,43,255,0.06);
+      position:relative;
+      overflow:visible;
+    }
+    /* neon rim */
+    .about-card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:16px;
+      padding:2px;
+      background: linear-gradient(90deg, rgba(109,43,255,0.06), rgba(255,107,224,0.06));
+      filter: blur(10px);
+      opacity:0;
+      transition:opacity .45s;
+      pointer-events:none;
+    }
+    .about-card:hover::before{opacity:1}
+    /* stronger hover tilt + pop */
+    .about-card:hover{
+      transform: translateY(-10px) rotateY(6deg) rotateX(4deg) scale(1.03);
+      box-shadow: 0 60px 160px rgba(109,43,255,0.22);
+      filter: saturate(1.08) drop-shadow(0 20px 60px rgba(109,43,255,0.12));
+    }
+    .about-thumb{width:88px; height:88px; border-radius:12px; background:linear-gradient(135deg,var(--neon2),var(--neon1)); display:grid; place-items:center; font-weight:900; flex-shrink:0; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(109,43,255,0.12)}
+    .about-thumb svg{transform-origin:center; transition: transform .7s cubic-bezier(.2,.9,.3,1)}
+    .about-card:hover .about-thumb svg{transform: translateY(-10px) rotate(-6deg) scale(1.02)}
 
-  .title::after{content:""; display:block; width:80px; height:20px; margin-top:8px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); border-radius:12px; transform:translateX(-20px) skewX(-10deg); animation:shimmer 3.6s linear infinite}
-  @keyframes shimmer{0%{transform:translateX(-60px)}100%{transform:translateX(420px)}}
-</style>
+    .about-body h4{margin:0; color:var(--neon2)}
+    .about-body p{margin:8px 0 0; color:rgba(255,255,255,0.82)}
+
+    /* ===== NEW: 3D Artist Carousel styles ===== */
+    .artist-section{
+      margin-top:36px;
+      padding:26px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(10,3,20,0.5), rgba(15,6,30,0.6));
+      border:1px solid rgba(255,255,255,0.02);
+      position:relative;
+      overflow:visible;
+    }
+    .carousel-viewport{
+      width:100%;
+      height:260px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      perspective:1200px;
+      margin-bottom:18px;
+    }
+    .artist-track{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      will-change:transform;
+      padding:20px 8px;
+      transition:transform .18s linear;
+    }
+    .artist-card{
+      width:220px;
+      height:220px;
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow:0 20px 60px rgba(8,3,30,0.6);
+      transform-origin:center center;
+      transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .artist-card .img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      -webkit-backface-visibility:hidden;
+    }
+    .artist-card .meta{
+      position:absolute;
+      bottom:8px;
+      left:8px;
+      right:8px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-weight:800;
+      transform:translateZ(40px);
+      pointer-events:none;
+    }
+    .artist-card.active{
+      box-shadow: 0 48px 140px rgba(109,43,255,0.22);
+      border: 1px solid rgba(109,43,255,0.14);
+    }
+    .artist-card .label{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04));
+      padding:6px 10px;
+      border-radius:10px;
+      font-size:13px;
+      color:#fff;
+      font-weight:800;
+    }
+
+    /* player */
+    .player {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:12px 16px;
+      border-radius:12px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));
+      border:1px solid rgba(109,43,255,0.06);
+      box-shadow:0 18px 60px rgba(8,3,30,0.6);
+    }
+    .player .play {
+      width:46px; height:46px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
+      background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#07101a; font-weight:900;
+    }
+    .player .info {flex:1}
+    .player .title {font-weight:900; font-size:15px;}
+    .player .sub {font-size:13px; opacity:.78}
+    .player .progress {height:6px; width:240px; background:rgba(255,255,255,0.04); border-radius:6px; overflow:hidden}
+    .player .progress > i {display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--neon1),var(--neon2)); border-radius:6px; transition:width .15s linear}
+
+    /* glow edges */
+    .artist-section::before{
+      content:"";
+      position:absolute;
+      left:-40px; right:-40px; top:-40px; bottom:-40px;
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(109,43,255,0.02), rgba(255,107,224,0.02));
+      pointer-events:none;
+      mix-blend-mode:screen;
+      z-index:0;
+    }
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{flex-direction:column; min-height:720px; padding:28px}
+      .hero-left{max-width:100%}
+      .hero-right{flex:0 0 auto; margin-top:8px}
+      .title{font-size:40px}
+      .marquee-track img{height:100px}
+      .carousel-viewport{height:220px}
+      .artist-card{width:170px;height:170px}
+    }
+
+    @media (max-width:760px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .wrap{padding:0 16px}
+      .actor-wrap{width:320px; height:320px}
+      .feat-card{width:120px}
+      .about-grid{grid-template-columns:1fr}
+      .player .progress{display:none}
+      .player{flex-direction:column; align-items:flex-start; gap:8px}
+    }
+
+    /* accessible focus */
+    a:focus, button:focus{outline:2px solid rgba(109,224,255,0.18); outline-offset:3px}
+  </style>
 </head>
 <body>
   <canvas id="particle-canvas"></canvas>
@@ -118,27 +276,26 @@
       </div>
 
       <nav>
-        <a href="#">Home</a>
-
-        <!-- Categories dropdown -->
-        <div class="nav-item">
-          <button aria-haspopup="true" aria-expanded="false">Categories ▾</button>
-          <div class="dropdown" role="menu" aria-label="Categories">
-            <a href="#rock">1. Rock</a>
-            <a href="#jazz">2. Jazz</a>
-            <a href="#pop">3. Pop</a>
-            <a href="#rap">4. Rap</a>
-            <a href="#classical">5. Classical</a>
+        <div class="nav-links">
+          <a href="#">Home</a>
+          <div class="nav-item" id="catItem">
+            <button aria-haspopup="true" aria-expanded="false" id="catBtn">Categories ▾</button>
+            <div class="dropdown" role="menu" aria-label="Categories">
+              <a href="#rock">Rock</a>
+              <a href="#jazz">Jazz</a>
+              <a href="#pop">Pop</a>
+              <a href="#rap">Rap</a>
+              <a href="#classical">Classical</a>
+            </div>
           </div>
+          <a href="#music">Albums</a>
+          <a href="#tour">Tour</a>
+          <a href="#videos">Videos</a>
         </div>
 
-        <a href="#">Albums</a>
-        <a href="#">Tour</a>
-        <a href="#">Videos</a>
-
+        <button class="hamburger" id="menuBtn" aria-label="Open menu">☰</button>
         <a class="nav-ico" title="Search">🔍</a>
         <a class="nav-ico" title="Profile">⚡</a>
-
         <button class="signup">Sign Up</button>
       </nav>
     </header>
@@ -148,9 +305,7 @@
       <div class="hero-left">
         <div class="eyebrow">Featured Artist</div>
         <h1 class="title">Neon Nights — Stars of Cinema & Music</h1>
-        <p class="subtitle">
-          Experience a cinematic homepage inspired by bold neon palettes — perfect for showcasing artists, premieres, and music drops. Hover menus, animated actor portrait, and layered particles give it that Hollywood marquee energy.
-        </p>
+        <p class="subtitle">Experience a cinematic homepage inspired by bold neon palettes — perfect for showcasing artists, premieres, and music drops. Hover menus, animated actor portrait, and layered particles give it that Hollywood marquee energy.</p>
 
         <div class="cta-row">
           <a class="btn" id="listenBtn">▶ Listen Now</a>
@@ -165,37 +320,27 @@
       </div>
 
       <div class="hero-right">
-        <div class="actor-wrap floating">
-          <div class="actor-card">
+        <div class="actor-wrap floating" id="tiltWrap">
+          <div class="actor-card" id="actorCard" tabindex="0">
             <div class="actor-bg">
               <div class="actor-glow"></div>
 
-              <!-- Animated Hollywood-style stylized SVG actor placeholder.
-                   Replace this whole <svg> with <img src="images/actor.jpg"> for a real photo -->
+              <!-- Replace this SVG with a real image if you have one: <img src="/images/actor.jpg"> -->
               <div class="actor-portrait" role="img" aria-label="Stylized actor portrait">
                 <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <linearGradient id="ag1" x1="0" x2="1"><stop offset="0" stop-color="#ff6be0"/><stop offset="1" stop-color="#6de0ff"/></linearGradient>
-                    <filter id="f1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" result="b"/></filter>
                   </defs>
-
-                  <!-- background plate -->
-                  <rect x="0" y="0" width="400" height="400" rx="16" fill="rgba(0,0,0,0.08)"/>
-                  <!-- Hollywood star medallion -->
+                  <rect x="0" y="0" width="400" height="400" rx="16" fill="rgba(0,0,0,0.06)"/>
                   <g transform="translate(30,18)">
                     <circle cx="72" cy="72" r="70" fill="url(#ag1)" opacity="0.08"/>
                     <g transform="translate(26,22)">
-                      <!-- animated head silhouette -->
-                      <g id="sil" transform="translate(10,0)">
-                        <path id="hair" d="M120 70 C140 20, 270 20, 300 72 C320 110, 280 160, 210 160 C140 160, 100 130, 120 70Z" fill="#fff" opacity="0.06"/>
-                        <ellipse cx="190" cy="188" rx="82" ry="110" fill="#000" opacity="0.12"/>
-                        <path d="M118 108 C130 60, 200 58, 220 108 C240 150, 190 170, 170 170 C150 170, 110 148, 118 108Z" fill="#fff" opacity="0.08"/>
-                        <g transform="translate(110,50) scale(.9)">
-                          <path d="M40 10 C64 0, 120 -6, 142 12 C160 26, 150 86, 110 96 C68 106, 26 92, 32 56" fill="#fff" opacity="0.06"/>
-                        </g>
+                      <path d="M120 70 C140 20, 270 20, 300 72 C320 110, 280 160, 210 160 C140 160, 100 130, 120 70Z" fill="#fff" opacity="0.06"/>
+                      <ellipse cx="190" cy="188" rx="82" ry="110" fill="#000" opacity="0.12"/>
+                      <path d="M118 108 C130 60, 200 58, 220 108 C240 150, 190 170, 170 170 C150 170, 110 148, 118 108Z" fill="#fff" opacity="0.08"/>
+                      <g transform="translate(110,50) scale(.9)">
+                        <path d="M40 10 C64 0, 120 -6, 142 12 C160 26, 150 86, 110 96 C68 106, 26 92, 32 56" fill="#fff" opacity="0.06"/>
                       </g>
-
-                      <!-- animated sunglasses (cool) -->
                       <g transform="translate(40,80)">
                         <rect x="0" y="34" rx="8" width="180" height="46" fill="#0b0f14" opacity="0.2"/>
                         <rect x="8" y="44" rx="6" width="60" height="28" fill="url(#ag1)" opacity="0.28"/>
@@ -203,8 +348,6 @@
                       </g>
                     </g>
                   </g>
-
-                  <!-- marquee text -->
                   <g transform="translate(16,260)">
                     <rect x="0" y="0" rx="10" width="368" height="88" fill="rgba(0,0,0,0.18)"/>
                     <text x="18" y="30" fill="#fff" font-size="20" font-weight="800">Hollywood Star</text>
@@ -214,13 +357,6 @@
                       <text x="12" y="24" fill="#07101a" font-size="14" font-weight="800">LIVE</text>
                     </g>
                   </g>
-
-                  <!-- floating animation using simple SMIL-like CSS via <animateTransform> -->
-                  <style>
-                    /* tiny drifting animation */
-                    #sil { animation: drift 6s ease-in-out infinite; transform-origin: center; }
-                    @keyframes drift { 0%{transform:translate(10px,0)}50%{transform:translate(10px,-8px)}100%{transform:translate(10px,0)} }
-                  </style>
                 </svg>
               </div>
 
@@ -247,15 +383,12 @@
         <div style="color:rgba(255,255,255,0.45)">Our Story & Mission</div>
       </div>
 
-      <p style="margin-top:10px; max-width:900px; color:rgba(255,255,255,0.78)">
-        We blend cinematic visuals with musical storytelling. Our platform highlights artists from film and music industries with immersive visuals, exclusive premieres, and curated music experiences.
-      </p>
+      <p style="margin-top:10px; max-width:900px; color:rgba(255,255,255,0.78)">We blend cinematic visuals with musical storytelling. Our platform highlights artists from film and music industries with immersive visuals, exclusive premieres, and curated music experiences.</p>
 
       <div class="about-grid">
-        <div class="about-card">
+        <div class="about-card" tabindex="0">
           <div class="about-thumb" aria-hidden="true">
-            <!-- animated placeholder -->
-            <img src="./images/63cc16e20a17b290c0deaaeebc1e4df0.jpg" width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="vision">
               <defs><linearGradient id="a1" x1="0" x2="1"><stop offset="0" stop-color="#ff6be0"/><stop offset="1" stop-color="#6de0ff"/></linearGradient></defs>
               <rect width="100" height="100" rx="12" fill="url(#a1)" opacity="0.12"/>
               <circle cx="50" cy="40" r="20" fill="rgba(255,255,255,0.06)"/>
@@ -268,9 +401,9 @@
           </div>
         </div>
 
-        <div class="about-card">
+        <div class="about-card" tabindex="0">
           <div class="about-thumb" aria-hidden="true">
-            <img src="./images/3855dd76a5c51e8f0247c8afe3a1f045.jpg" width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="what-we-do">
               <defs><linearGradient id="a2" x1="0" x2="1"><stop offset="0" stop-color="#6de0ff"/><stop offset="1" stop-color="#ff6be0"/></linearGradient></defs>
               <rect width="100" height="100" rx="12" fill="url(#a2)" opacity="0.12"/>
               <rect x="18" y="20" width="64" height="28" rx="6" fill="rgba(255,255,255,0.06)"/>
@@ -283,9 +416,9 @@
           </div>
         </div>
 
-        <div class="about-card">
+        <div class="about-card" tabindex="0">
           <div class="about-thumb" aria-hidden="true">
-            <img src="./images/1e50a07be3951f02a8033294a42c836c.jpg" width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg width="88" height="88" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="community">
               <defs><linearGradient id="a3" x1="0" x2="1"><stop offset="0" stop-color="#ff6be0"/><stop offset="1" stop-color="#6de0ff"/></linearGradient></defs>
               <rect width="100" height="100" rx="12" fill="url(#a3)" opacity="0.12"/>
               <path d="M20 70 C40 48, 60 48, 80 70" fill="rgba(255,255,255,0.06)"/>
@@ -310,10 +443,7 @@
       <div class="grid" style="margin-top:14px">
         <div class="card">
           <div class="thumb" id="track1">
-            <!-- replace with <img src="images/track1.jpg"> -->
-              <img src="./images/fca42453f28d7a3ec9e4bc784f52ce0b.jpg" alt="">
-            <div style="font-size:34px; font-weight:900">NN</div>
-           
+            <img src="./images/fca42453f28d7a3ec9e4bc784f52ce0b.jpg" alt="Neon Nights cover">
           </div>
           <h4>Neon Nights — Title Track</h4>
           <p>A cinematic track blending orchestral swells with synth-pop textures.</p>
@@ -324,10 +454,7 @@
         </div>
 
         <div class="card">
-            
-          <div class="thumb"><div style="font-size:34px; font-weight:900"><img src="./images/0abbd7d1ae3620ebe3da5160e1b8e8f0.jpg" alt=""></div>
-        </div>
-          
+          <div class="thumb"><img src="./images/0abbd7d1ae3620ebe3da5160e1b8e8f0.jpg" alt="Premiere cover"></div>
           <h4>Premiere — Red Carpet</h4>
           <p>A bold anthem used in trailers and premieres across festivals.</p>
           <div class="meta" style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
@@ -337,7 +464,7 @@
         </div>
 
         <div class="card">
-          <div class="thumb"><div style="font-size:34px; font-weight:900"><img src="./images/7af31638686e065cd39f4f2b08e808d0.jpg" alt=""></div></div>
+          <div class="thumb"><img src="./images/7af31638686e065cd39f4f2b08e808d0.jpg" alt="Echoes cover"></div>
           <h4>Echoes of Light</h4>
           <p>Ambient interlude that closes the album with a cinematic fadeout.</p>
           <div class="meta" style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
@@ -348,79 +475,345 @@
       </div>
     </section>
 
+    <!-- ===== REPLACED SLIDER: 3D ARTIST CAROUSEL (placed above footer) ===== -->
+    <section class="artist-section" aria-label="Artist carousel">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0">Visual Showcase</h3>
+        <div style="color:rgba(255,255,255,0.45)">Artist Carousel</div>
+      </div>
+
+      <div class="carousel-viewport" id="carouselViewport" aria-hidden="false">
+        <div class="artist-track" id="artistTrack" role="list">
+          <!-- 5 demo artist cards (duplicate set is not necessary; JS re-cycles them) -->
+          <div class="artist-card" role="listitem" tabindex="0"
+               data-audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+               data-artist="The Neon Star"
+               data-title="Midnight Echo">
+            <img class="img" src="https://via.placeholder.com/520x520/6de0ff/07101a?text=Artist+1" alt="Artist 1">
+            <div class="meta"><div><div class="label">The Neon Star</div></div></div>
+          </div>
+
+          <div class="artist-card" role="listitem" tabindex="0"
+               data-audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+               data-artist="Luna Maya"
+               data-title="Red Carpet Lights">
+            <img class="img" src="https://via.placeholder.com/520x520/ff6be0/07101a?text=Artist+2" alt="Artist 2">
+            <div class="meta"><div><div class="label">Luna Maya</div></div></div>
+          </div>
+
+          <div class="artist-card" role="listitem" tabindex="0"
+               data-audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+               data-artist="Rohan Beats"
+               data-title="Trailer Anthem">
+            <img class="img" src="https://via.placeholder.com/520x520/8b5cf6/ffffff?text=Artist+3" alt="Artist 3">
+            <div class="meta"><div><div class="label">Rohan Beats</div></div></div>
+          </div>
+
+          <div class="artist-card" role="listitem" tabindex="0"
+               data-audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+               data-artist="Maya Velvet"
+               data-title="Echoes">
+            <img class="img" src="https://via.placeholder.com/520x520/a78bfa/07101a?text=Artist+4" alt="Artist 4">
+            <div class="meta"><div><div class="label">Maya Velvet</div></div></div>
+          </div>
+
+          <div class="artist-card" role="listitem" tabindex="0"
+               data-audio="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+               data-artist="Holly Night"
+               data-title="Premiere">
+            <img class="img" src="https://via.placeholder.com/520x520/5b21b6/ffffff?text=Artist+5" alt="Artist 5">
+            <div class="meta"><div><div class="label">Holly Night</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- player directly below carousel -->
+      <div class="player" id="miniPlayer" aria-hidden="false">
+        <div class="play" id="playBtn">▶</div>
+        <div class="info">
+          <div class="title" id="playerTitle">Select an artist to play</div>
+          <div class="sub" id="playerSub">Artist · Track</div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <audio id="audio" preload="none"></audio>
+      </div>
+    </section>
+
     <footer>© 2025 Neon Artist Portal • Built with HTML • CSS • JS</footer>
   </div>
 
-<script>
-/* ========== Particles background ========== */
-(() => {
-  const canvas = document.getElementById('particle-canvas');
-  const ctx = canvas.getContext('2d');
-  let w = canvas.width = innerWidth;
-  let h = canvas.height = innerHeight;
-  let particles = [];
-  const count = Math.max(20, Math.floor((w*h)/120000));
+  <script>
+  /* ========== Particles background (tuned) ========== */
+  (() => {
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth;
+    let h = canvas.height = innerHeight;
+    let particles = [];
+    const count = Math.max(24, Math.floor((w*h)/140000));
 
-  function rand(a,b){return Math.random()*(b-a)+a}
-  function init(){
-    particles = [];
-    for(let i=0;i<count;i++){
-      particles.push({
-        x:rand(0,w), y:rand(0,h),
-        r:rand(0.6,2.6),
-        vx:rand(-0.25,0.25), vy:rand(-0.12,0.45),
-        hue:rand(200,320), alpha:rand(0.04,0.22)
+    function rand(a,b){return Math.random()*(b-a)+a}
+    function init(){
+      particles = [];
+      for(let i=0;i<count;i++){
+        particles.push({x:rand(0,w), y:rand(0,h), r:rand(0.7,3.4), vx:rand(-0.25,0.25), vy:rand(-0.12,0.45), hue:rand(200,320), alpha:rand(0.03,0.18)});
+      }
+    }
+
+    let mx=w/2, my=h/2;
+    addEventListener('mousemove', e=>{mx=e.clientX; my=e.clientY});
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      const g = ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'rgba(10,2,30,0.12)'); g.addColorStop(1,'rgba(20,6,50,0.06)');
+      ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+      for(let p of particles){
+        const dx=(p.x-mx)*0.0009, dy=(p.y-my)*0.0009;
+        p.x += p.vx + dx; p.y += p.vy + dy;
+        if(p.x<-30) p.x=w+30; if(p.x>w+30) p.x=-30; if(p.y>h+30) p.y=-30; if(p.y<-30) p.y=h+30;
+        ctx.beginPath(); ctx.fillStyle = `hsla(${p.hue},85%,60%,${p.alpha})`; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    addEventListener('resize', ()=>{ w=canvas.width=innerWidth; h=canvas.height=innerHeight; init() });
+    init(); draw();
+  })();
+
+  /* ========== Simple interactions: Listen button ========== */
+  const listenBtn = document.getElementById('listenBtn');
+  if(listenBtn){
+    listenBtn.addEventListener('click', ()=>{
+      const btn = listenBtn;
+      btn.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-6px) scale(1.03)'},{transform:'translateY(0) scale(1)'}], {duration:600});
+      alert('Demo: replace this with an actual audio player.');
+    });
+  }
+
+  /* ========== Responsive navbar toggle ========== */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.querySelector('.nav-links');
+  if(menuBtn){
+    menuBtn.addEventListener('click', ()=>{
+      const open = navLinks.style.display !== 'flex';
+      navLinks.style.display = open ? 'flex' : 'none';
+      navLinks.style.flexDirection = open ? 'column' : '';
+      navLinks.style.background = open ? 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))' : '';
+      navLinks.style.padding = open ? '12px' : '';
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  /* ========== Accessible dropdown (keyboard + click) ========== */
+  const catItem = document.getElementById('catItem');
+  const catBtn = document.getElementById('catBtn');
+  if(catBtn){
+    catBtn.addEventListener('click', ()=>{
+      const isOpen = catItem.classList.toggle('open');
+      catBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    catBtn.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){ e.preventDefault(); catItem.classList.add('open'); catBtn.setAttribute('aria-expanded','true'); const first = catItem.querySelector('.dropdown a'); if(first) first.focus(); }
+      if(e.key === 'Escape'){ catItem.classList.remove('open'); catBtn.setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('click', (e)=>{ if(!catItem.contains(e.target)) { catItem.classList.remove('open'); catBtn.setAttribute('aria-expanded','false'); } });
+  }
+
+  /* ========== 3D tilt interaction for actor card ========== */
+  (function(){
+    const wrap = document.getElementById('tiltWrap');
+    const card = document.getElementById('actorCard');
+    if(!wrap || !card) return;
+    let bounds;
+    function updateBounds(){ bounds = wrap.getBoundingClientRect(); }
+    updateBounds(); addEventListener('resize', updateBounds);
+
+    wrap.addEventListener('mousemove', (e)=>{
+      const px = (e.clientX - bounds.left) / bounds.width - 0.5; // -0.5 .. 0.5
+      const py = (e.clientY - bounds.top) / bounds.height - 0.5;
+      const rx = (py) * -12; // rotateX
+      const ry = (px) * 18;  // rotateY
+      card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
+      // subtle parallax layers
+      const portrait = card.querySelector('.actor-portrait'); if(portrait) portrait.style.transform = `translateZ(32px) translateY(${py*6}px)`;
+    });
+
+    wrap.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateX(0) rotateY(0) translateZ(0)'; const portrait = card.querySelector('.actor-portrait'); if(portrait) portrait.style.transform = 'translateZ(30px)'; });
+  })();
+
+  /* keyboard niceties: allow Enter on card to open demo */
+  const actorCardKey = document.getElementById('actorCard');
+  if(actorCardKey){
+    actorCardKey.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ alert('Open actor details — demo'); } });
+  }
+
+  /* ========== Scroll reveal for .section (appear when scrolled) ========== */
+  (function(){
+    const sections = document.querySelectorAll('.section');
+    function reveal(){
+      const trigger = window.innerHeight * 0.82;
+      sections.forEach(s => {
+        const top = s.getBoundingClientRect().top;
+        if(top < trigger) s.classList.add('show');
       });
     }
-  }
+    addEventListener('scroll', reveal, {passive:true});
+    addEventListener('resize', reveal);
+    // initial call
+    reveal();
+  })();
 
-  let mx=w/2, my=h/2;
-  addEventListener('mousemove', e=>{mx=e.clientX; my=e.clientY});
+  /* ========== NEW: 3D Artist Carousel (auto-scroll + click-to-play) ========== */
+  (function(){
+    const viewport = document.getElementById('carouselViewport');
+    const track = document.getElementById('artistTrack');
+    const cards = Array.from(track.querySelectorAll('.artist-card'));
+    const player = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerSub = document.getElementById('playerSub');
+    const progressBar = document.getElementById('progressBar');
 
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    const g = ctx.createLinearGradient(0,0,w,h);
-    g.addColorStop(0,'rgba(10,2,30,0.12)');
-    g.addColorStop(1,'rgba(20,6,50,0.06)');
-    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    let speed = 120; // pixels per second - make it a bit faster
+    let offset = 0;
+    let lastTs = null;
+    let running = true;
 
-    for(let p of particles){
-      const dx=(p.x-mx)*0.0006, dy=(p.y-my)*0.0006;
-      p.x += p.vx + dx; p.y += p.vy + dy;
-      if(p.x<-20) p.x=w+20;
-      if(p.x>w+20) p.x=-20;
-      if(p.y>h+20) p.y=-20;
-      if(p.y<-20) p.y=h+20;
-      ctx.beginPath();
-      ctx.fillStyle = `hsla(${p.hue},80%,60%,${p.alpha})`;
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    // Make track wide enough by ensuring some padding; we will recycle cards
+    function tick(ts){
+      if(!lastTs) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      if(running){
+        offset += speed * dt;
+        // when offset >= width of first card + gap, move first card to end and reduce offset
+        const first = track.children[0];
+        if(first){
+          const cardWidth = first.getBoundingClientRect().width;
+          const gap = parseFloat(getComputedStyle(track).gap) || 18;
+          const totalStep = cardWidth + gap;
+          if(offset >= totalStep){
+            offset -= totalStep;
+            track.appendChild(first);
+          }
+        }
+        track.style.transform = `translateX(${-offset}px)`;
+      }
+      // update each card transform for 3D feel
+      updateCardTransforms();
+      requestAnimationFrame(tick);
     }
-    requestAnimationFrame(draw);
-  }
 
-  addEventListener('resize', ()=>{ w=canvas.width=innerWidth; h=canvas.height=innerHeight; init() });
-  init(); draw();
-})();
-
-/* ========== Simple interactions ========== */
-document.getElementById('listenBtn').addEventListener('click', ()=>{
-  const btn = document.getElementById('listenBtn');
-  btn.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-6px) scale(1.03)'},{transform:'translateY(0) scale(1)'}], {duration:700});
-  alert('Demo: replace this with an actual audio player.');
-});
-
-/* Make dropdown accessible via keyboard (optional) */
-const navItem = document.querySelector('.nav-item > button');
-if(navItem){
-  navItem.addEventListener('keydown', (e)=>{
-    if(e.key === 'Enter' || e.key === ' '){
-      e.preventDefault();
-      // toggle open state visually by focusing dropdown link
-      const dd = document.querySelector('.dropdown a');
-      if(dd) dd.focus();
+    function updateCardTransforms(){
+      const vpRect = viewport.getBoundingClientRect();
+      const vpCenter = vpRect.left + vpRect.width / 2;
+      const children = Array.from(track.children);
+      children.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const cCenter = r.left + r.width / 2;
+        // normalized distance from center (-1 .. 1)
+        const distNorm = (cCenter - vpCenter) / vpRect.width;
+        // rotateY stronger when far from center
+        const rotateY = distNorm * 30; // deg
+        // translateZ bigger when near center
+        const translateZ = Math.max( (1 - Math.abs(distNorm)) * 140 - 40, -40 );
+        // scale slightly
+        const scale = 1 + Math.max((1 - Math.abs(distNorm)) * 0.12, 0);
+        c.style.transform = `translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        // subtle shadow/glow
+        const opacity = Math.max(1 - Math.abs(distNorm) * 1.1, 0.45);
+        c.style.filter = `brightness(${0.9 + (1 - Math.abs(distNorm)) * 0.15})`;
+        if(Math.abs(distNorm) < 0.12){
+          c.classList.add('active');
+        } else c.classList.remove('active');
+      });
     }
-  });
-}
-</script>
+
+    // Pause on hover
+    viewport.addEventListener('mouseenter', ()=> running = false);
+    viewport.addEventListener('mouseleave', ()=> running = true);
+
+    // Click a card to play
+    track.addEventListener('click', (e)=>{
+      const card = e.target.closest('.artist-card');
+      if(!card) return;
+      selectAndPlay(card);
+    });
+
+    // keyboard Enter to play when focused
+    track.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){
+        const card = document.activeElement.closest && document.activeElement.closest('.artist-card');
+        if(card) selectAndPlay(card);
+      }
+    });
+
+    function selectAndPlay(card){
+      const audioSrc = card.dataset.audio;
+      const artist = card.dataset.artist || 'Artist';
+      const title = card.dataset.title || 'Track';
+      if(!audioSrc) return;
+      // update UI
+      playerTitle.textContent = `${artist} — ${title}`;
+      playerSub.textContent = `${artist} · ${title}`;
+      // set audio
+      if(player.src !== audioSrc){
+        player.src = audioSrc;
+        player.load();
+      }
+      player.play();
+      playBtn.textContent = '❚❚';
+      // highlight selected card
+      Array.from(track.querySelectorAll('.artist-card')).forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+
+    // play/pause
+    playBtn.addEventListener('click', ()=>{
+      if(!player.src) return;
+      if(player.paused) { player.play(); playBtn.textContent = '❚❚'; }
+      else { player.pause(); playBtn.textContent = '▶'; }
+    });
+
+    // update progress
+    player.addEventListener('timeupdate', ()=>{
+      if(player.duration){
+        const pct = (player.currentTime / player.duration) * 100;
+        progressBar.style.width = pct + '%';
+      }
+    });
+    player.addEventListener('ended', ()=>{ playBtn.textContent = '▶'; });
+
+    // small interaction: on focus show transforms stronger
+    track.addEventListener('mousemove', (e)=>{
+      // subtle tilt per card
+      const card = e.target.closest('.artist-card');
+      if(card){
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = py * -6;
+        const ry = px * 12;
+        card.style.transform += ` rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+    });
+
+    // responsiveness: recalc transforms on resize
+    addEventListener('resize', updateCardTransforms);
+
+    // Start animation loop
+    requestAnimationFrame(tick);
+
+    // initialize transforms
+    setTimeout(updateCardTransforms, 120);
+  })();
+
+  /* ========== Ensure marquee animation starts from center and loops smoothly ========
+     (Old marquee removed — replaced with JS carousel above)
+  ================================================================================ */
+  // (no extra JS needed for autoplay; handled above)
+  </script>
 </body>
 </html>
